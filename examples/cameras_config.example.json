@@ -1,0 +1,44 @@
+{
+  "cameras": [
+    {
+      "camera_uuid": "edge-task-001",
+      "name": "Example edge media task 1",
+      "manufacturer": "generic",
+      "ip": "192.0.2.10",
+      "username": "YOUR_CAMERA_USERNAME",
+      "password": "YOUR_CAMERA_PASSWORD",
+      "channel": 1,
+      "subtype": 0,
+      "rtsp_port": 554,
+      "preferred_device_id": 1,
+      "stream_forward": {
+        "enabled": true,
+        "remote_port": 8959
+      },
+      "enabled": true,
+      "remark": "Example validation workload. Replace with your own edge task metadata.",
+      "snapshot_enabled": false,
+      "snapshot_info": "edge snapshot"
+    },
+    {
+      "camera_uuid": "edge-task-002",
+      "name": "Example edge media task 2",
+      "manufacturer": "generic",
+      "ip": "192.0.2.11",
+      "username": "YOUR_CAMERA_USERNAME",
+      "password": "YOUR_CAMERA_PASSWORD",
+      "channel": 1,
+      "subtype": 0,
+      "rtsp_port": 554,
+      "preferred_device_id": 2,
+      "stream_forward": {
+        "enabled": true,
+        "remote_port": 8960
+      },
+      "enabled": true,
+      "remark": "Example validation workload. Replace with your own edge task metadata.",
+      "snapshot_enabled": false,
+      "snapshot_info": "edge snapshot"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{% extends "layout.html" %}
+
+{% block content %}
+{% if device %}
+<section class="page-head">
+  <div>
+    <h1>{{ device.name }}</h1>
+    <p>设备编号：<span class="mono-text">{{ device.serial_no }}</span></p>
+  </div>
+  <div class="inline-actions">
+    <a class="button-link" href="/devices/{{ device.id }}/edit">编辑设备</a>
+    <a class="button-link" href="/cameras/new?device_id={{ device.id }}">新增摄像头</a>
+    <a class="button-link" href="/devices/{{ device.id }}/tunnels/new">新增隧道</a>
+    <a class="button-link" href="/devices">返回列表</a>
+  </div>
+</section>
+
+<section class="grid two-cols">
+  <article class="card">
+    <h2>基本信息</h2>
+    <dl class="detail-list">
+      <div><dt>位置</dt><dd>{{ device.location or "-" }}</dd></div>
+      <div><dt>账号</dt><dd>{{ device.username or "-" }}</dd></div>
+      <div><dt>密码</dt><dd>{{ "******" if device.password_enc else "-" }}</dd></div>
+      <div><dt>备注</dt><dd>{{ device.remark or "-" }}</dd></div>
+      <div><dt>启用状态</dt><dd>{{ "启用" if device.is_enabled else "停用" }}</dd></div>
+    </dl>
+  </article>
+
+  <article class="card">
+    <h2>设备状态</h2>
+    <dl class="detail-list">
+      <div><dt>在线状态</dt><dd>{{ "在线" if device.status and device.status.is_online else "离线" }}</dd></div>
+      <div><dt>最近心跳</dt><dd>{{ device.status.last_heartbeat_at if device.status and device.status.last_heartbeat_at else "-" }}</dd></div>
+      <div><dt>局域网 IP</dt><dd>{{ device.status.lan_ip if device.status and device.status.lan_ip else "-" }}</dd></div>
+      <div><dt>公网 IP</dt><dd>{{ device.status.wan_ip if device.status and device.status.wan_ip else "-" }}</dd></div>
+      <div><dt>CPU 温度</dt><dd>{{ device.status.cpu_temp if device.status and device.status.cpu_temp is not none else "-" }}</dd></div>
+      <div><dt>CPU 使用率</dt><dd>{{ device.status.cpu_usage if device.status and device.status.cpu_usage is not none else "-" }}</dd></div>
+      <div><dt>运行时长</dt><dd>{{ device.status.uptime_seconds if device.status and device.status.uptime_seconds is not none else "-" }}</dd></div>
+      <div>
+        <dt>存储空间</dt>
+        <dd>
+          {% if device.status and device.status.disk_used is not none and device.status.disk_total is not none %}
+          {{ device.status.disk_used }} / {{ device.status.disk_total }}
+          {% else %}
+          -
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+  </article>
+</section>
+
+<section class="grid two-cols">
+  <article class="card">
+    <div class="section-head">
+      <h2>隧道链接</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>类型</th>
+          <th>名称</th>
+          <th>公网入口</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tunnel in device.tunnels %}
+        <tr>
+          <td>{{ tunnel.type }}</td>
+          <td>{{ tunnel.name }}</td>
+          <td class="url-cell">
+            {% if tunnel.public_url %}
+            <a class="text-link" href="{{ tunnel.public_url }}" target="_blank" rel="noreferrer">{{ tunnel.public_url }}</a>
+            {% else %}
+            -
+            {% endif %}
+          </td>
+          <td>
+            <div class="inline-actions">
+              <span>{{ tunnel.status or "-" }}</span>
+              <a class="text-link" href="/tunnels/{{ tunnel.id }}/edit">编辑</a>
+              <form method="post" action="/tunnels/{{ tunnel.id }}/delete" onsubmit="return confirm('确认删除这个隧道吗？')">
+                <button type="submit" class="danger-link">删除</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty-cell">暂时还没有隧道信息。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article class="card">
+    <div class="section-head">
+      <h2>关联摄像头</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>UUID</th>
+          <th>视频流</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for camera in device.cameras %}
+        <tr>
+          <td>{{ camera.name }}</td>
+          <td><span class="mono-text">{{ camera.camera_uuid or "-" }}</span></td>
+          <td class="url-cell">
+            {% if camera.hls_url %}
+            <a class="text-link" href="{{ camera.hls_url }}" target="_blank" rel="noreferrer">HLS</a>
+            {% elif camera.rtsp_url %}
+            <span class="mono-text">{{ camera.rtsp_url }}</span>
+            {% else %}
+            -
+            {% endif %}
+          </td>
+          <td>
+            <div class="inline-actions">
+              <span>{{ camera.last_frame_at or "-" }}</span>
+              <a class="text-link" href="/cameras/{{ camera.id }}/play">播放</a>
+              <a class="text-link" href="/cameras/{{ camera.id }}/edit">编辑</a>
+              <form method="post" action="/cameras/{{ camera.id }}/delete" onsubmit="return confirm('确认删除这个摄像头吗？')">
+                <button type="submit" class="danger-link">删除</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty-cell">暂时还没有关联摄像头。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<article class="card">
+  <h2>最近快照</h2>
+  <div class="snapshot-grid">
+    {% for snapshot in snapshots %}
+    <div class="snapshot-card">
+      {% if snapshot.image_path %}
+      <img src="{{ snapshot.image_path if snapshot.image_path.startswith('/') else '/' ~ snapshot.image_path }}" alt="snapshot" />
+      {% else %}
+      <div class="snapshot-placeholder">No Image</div>
+      {% endif %}
+      <div class="snapshot-meta">
+        <div>{{ snapshot.captured_at }}</div>
+        <div>{{ snapshot.detect_info or "无识别信息" }}</div>
+        <form method="post" action="/snapshots/{{ snapshot.id }}/delete" onsubmit="return confirm('确认删除这个快照吗？')">
+          <button type="submit" class="danger-link">删除快照</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+    <p class="muted-text">暂时还没有快照记录。</p>
+    {% endfor %}
+  </div>
+</article>
+{% else %}
+<section class="card">
+  <h1>设备不存在</h1>
+  <p>当前设备 ID 没有对应数据。</p>
+</section>
+{% endif %}
+{% endblock %}

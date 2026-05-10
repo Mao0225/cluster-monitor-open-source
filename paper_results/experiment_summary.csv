@@ -1,0 +1,2 @@
+﻿site_id,event_window_start,event_window_end,leader_change_count,assignment_change_count,peer_timeout_count,snapshot_success_count,snapshot_failure_count,heartbeat_count,avg_cpu_usage,max_cpu_usage,avg_memory_used_percent,max_memory_used_percent,avg_agent_rss_mib,max_agent_rss_mib,avg_hls_rss_mib_total,max_hls_rss_mib_total
+vineyard-1,2026-05-09T09:40:06.609Z,2026-05-09T10:15:17.939Z,21,24,5,17,0,363,60.148,84.71,15.388,18.86,26.623,32.0,192.4,327.0

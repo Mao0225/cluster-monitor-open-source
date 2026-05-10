@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{% if camera %}编辑摄像头{% else %}新增摄像头{% endif %}</h1>
+    <p>配置摄像头归属、RTSP、HLS 和转发地址。</p>
+  </div>
+  <a class="button-link" href="/cameras">返回</a>
+</section>
+
+<form method="post" action="{% if camera %}/cameras/{{ camera.id }}/edit{% else %}/cameras/new{% endif %}" class="card form-card">
+  <div class="form-grid">
+    <label>
+      <span>所属树莓派</span>
+      <select name="device_id" required>
+        {% for device in devices %}
+        <option value="{{ device.id }}" {% if selected_device_id == device.id %}selected{% endif %}>{{ device.name }} / {{ device.serial_no }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>摄像头名称</span>
+      <input type="text" name="name" value="{{ camera.name if camera else '' }}" required />
+    </label>
+    <label>
+      <span>摄像头 UUID</span>
+      <input type="text" name="camera_uuid" value="{{ camera.camera_uuid if camera else '' }}" />
+    </label>
+    <label>
+      <span>RTSP 地址</span>
+      <input type="text" name="rtsp_url" value="{{ camera.rtsp_url if camera else '' }}" />
+    </label>
+    <label class="full-span">
+      <span>HLS 地址</span>
+      <input type="text" name="hls_url" value="{{ camera.hls_url if camera else '' }}" />
+    </label>
+    <label class="full-span">
+      <span>转发地址</span>
+      <input type="text" name="stream_forward_url" value="{{ camera.stream_forward_url if camera else '' }}" />
+    </label>
+    <label class="full-span">
+      <span>备注</span>
+      <textarea name="remark" rows="4">{{ camera.remark if camera else '' }}</textarea>
+    </label>
+    <label class="checkbox-row full-span">
+      <input type="checkbox" name="is_enabled" {% if not camera or camera.is_enabled %}checked{% endif %} />
+      <span>启用摄像头</span>
+    </label>
+  </div>
+  <div class="actions">
+    <button type="submit" class="primary-btn">保存</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,93 @@
+{
+  "server": {
+    "base_url": "http://YOUR_CLOUD_MANAGER_HOST:8000",
+    "timeout_seconds": 10
+  },
+  "device": {
+    "device_id": 1,
+    "agent_version": "0.1.0"
+  },
+  "heartbeat": {
+    "interval_seconds": 10,
+    "cpu_sample_seconds": 1.0
+  },
+  "tunnels": {
+    "enabled": true,
+    "interval_seconds": 60,
+    "frpc_config_path": "frp/frpc.toml",
+    "manual_tunnels": []
+  },
+  "camera_forwarding": {
+    "enabled": true,
+    "frpc_base_config_path": "frp/frpc.toml",
+    "generated_config_path": "frp/frpc_camera_auto.toml",
+    "local_rtsp_port": 554,
+    "public_host": "YOUR_PUBLIC_FRP_HOST",
+    "restart_command": "systemctl --user restart frpc-camera",
+    "auto_restart": false
+  },
+  "cameras": {
+    "enabled": true,
+    "interval_seconds": 300,
+    "config_path": "cameras_config.json"
+  },
+  "hls": {
+    "enabled": true,
+    "ffmpeg_path": "ffmpeg",
+    "rtsp_transport": "tcp",
+    "output_dir": "hls_streams",
+    "http_host": "0.0.0.0",
+    "http_port": 8090,
+    "public_base_url": null,
+    "frp_remote_port": 8964,
+    "frp_proxy_name": "edge-hls",
+    "segment_seconds": 2,
+    "playlist_length": 6,
+    "video_codec": "libx264",
+    "delete_segments": true
+  },
+  "snapshots": {
+    "enabled": false,
+    "interval_seconds": 300,
+    "capture_dir": "captured_snapshots",
+    "ffmpeg_path": "ffmpeg",
+    "timeout_seconds": 20,
+    "rtsp_transport": "tcp",
+    "keep_local_files": false,
+    "default_info_text": "edge snapshot"
+  },
+  "sensors": {
+    "enabled": false,
+    "type": "sht4x",
+    "high_precision": true
+  },
+  "wan_ip": {
+    "enabled": true,
+    "service_url": "https://api.ipify.org",
+    "service_urls": [
+      "https://api.ipify.org",
+      "https://ipv4.icanhazip.com"
+    ]
+  },
+  "cluster": {
+    "enabled": true,
+    "site_id": "example-site-1",
+    "discovery_port": 18765,
+    "broadcast_interval_seconds": 3,
+    "peer_timeout_seconds": 20,
+    "leader_switch_margin": 20.0,
+    "leader_switch_confirmations": 3,
+    "min_cpu_headroom": 20.0,
+    "max_cpu_temp": 75.0,
+    "max_memory_used_percent": 85.0,
+    "max_disk_used_percent": 90.0
+  },
+  "logging": {
+    "level": "INFO"
+  },
+  "experiment": {
+    "enabled": true,
+    "path": "experiment_events.jsonl",
+    "record_heartbeat": true
+  }
+}

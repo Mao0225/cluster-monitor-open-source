@@ -1,0 +1,9 @@
+serverAddr = "YOUR_FRP_SERVER_HOST"
+serverPort = 7000
+
+[[proxies]]
+name = "edge-hls"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8090
+remotePort = 8964

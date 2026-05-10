@@ -1,0 +1,8 @@
+Adafruit-Blinka
+adafruit-circuitpython-sht4x
+
+# Snapshot capture and HLS transcoding depend on ffmpeg being installed as a system command:
+#   sudo apt update
+#   sudo apt install -y ffmpeg
+#
+# SHT4x sensor access also needs Raspberry Pi I2C enabled.
