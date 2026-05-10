@@ -35,7 +35,7 @@ def optional_int(field_label: str, value: str) -> int | None:
     try:
         return int(cleaned)
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=f"{field_label} 必须是整数") from exc
+        raise HTTPException(status_code=400, detail=f"{field_label} must be an integer") from exc
 
 
 def ensure_device_serial_available(db: Session, serial_no: str, exclude_device_id: int | None = None) -> None:
@@ -43,7 +43,7 @@ def ensure_device_serial_available(db: Session, serial_no: str, exclude_device_i
     if exclude_device_id is not None:
         query = query.filter(Device.id != exclude_device_id)
     if query.first():
-        raise HTTPException(status_code=400, detail="设备编号已存在")
+        raise HTTPException(status_code=400, detail="serial number already exists")
 
 
 def ensure_camera_uuid_available(db: Session, camera_uuid: str | None, exclude_camera_id: int | None = None) -> None:
@@ -54,7 +54,7 @@ def ensure_camera_uuid_available(db: Session, camera_uuid: str | None, exclude_c
     if exclude_camera_id is not None:
         query = query.filter(Camera.id != exclude_camera_id)
     if query.first():
-        raise HTTPException(status_code=400, detail="摄像头 UUID 已存在")
+        raise HTTPException(status_code=400, detail="task UUID already exists")
 
 
 @router.get("/")
@@ -79,7 +79,7 @@ def devices_page(request: Request, db: Session = Depends(get_db)):
             "devices": devices,
             "cluster_groups": cluster_groups,
             "request": request,
-            "page_title": "设备列表",
+            "page_title": "Edge Nodes",
         },
     )
 
@@ -184,7 +184,7 @@ def device_create_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="device_form.html",
-        context={"device": None, "request": request, "page_title": "新增设备"},
+        context={"device": None, "request": request, "page_title": "Add Edge Node"},
     )
 
 
@@ -245,7 +245,7 @@ def device_detail_page(device_id: int, request: Request, db: Session = Depends(g
             "device": device,
             "snapshots": snapshots,
             "request": request,
-            "page_title": f"设备详情 #{device_id}",
+            "page_title": f"Edge Node #{device_id}",
         },
     )
 
@@ -259,7 +259,7 @@ def device_edit_page(device_id: int, request: Request, db: Session = Depends(get
     return templates.TemplateResponse(
         request=request,
         name="device_form.html",
-        context={"device": device, "request": request, "page_title": f"编辑设备 #{device_id}"},
+        context={"device": device, "request": request, "page_title": f"Edit Edge Node #{device_id}"},
     )
 
 
@@ -310,7 +310,7 @@ def cameras_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
         request=request,
         name="cameras.html",
-        context={"cameras": cameras, "request": request, "page_title": "摄像头列表"},
+        context={"cameras": cameras, "request": request, "page_title": "Edge Tasks"},
     )
 
 
@@ -325,7 +325,7 @@ def camera_create_page(request: Request, db: Session = Depends(get_db), device_i
             "devices": devices,
             "selected_device_id": device_id,
             "request": request,
-            "page_title": "新增摄像头",
+            "page_title": "Add Edge Task",
         },
     )
 
@@ -396,7 +396,7 @@ def camera_edit_page(camera_id: int, request: Request, db: Session = Depends(get
             "devices": devices,
             "selected_device_id": camera.device_id,
             "request": request,
-            "page_title": f"编辑摄像头 #{camera_id}",
+            "page_title": f"Edit Edge Task #{camera_id}",
         },
     )
 
@@ -461,7 +461,7 @@ def snapshots_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
         request=request,
         name="snapshots.html",
-        context={"snapshots": snapshots, "request": request, "page_title": "快照记录"},
+        context={"snapshots": snapshots, "request": request, "page_title": "Snapshots"},
     )
 
 
@@ -490,7 +490,7 @@ def tunnel_create_page(device_id: int, request: Request, db: Session = Depends(g
             "device": device,
             "tunnel": None,
             "request": request,
-            "page_title": f"新增隧道 #{device_id}",
+            "page_title": f"Add Tunnel #{device_id}",
         },
     )
 
@@ -515,9 +515,9 @@ def tunnel_create_submit(
         device_id=device_id,
         type=clean_text(type),
         name=clean_text(name),
-        local_port=optional_int("本地端口", local_port),
+        local_port=optional_int("local port", local_port),
         remote_host=optional_text(remote_host),
-        remote_port=optional_int("远程端口", remote_port),
+        remote_port=optional_int("remote port", remote_port),
         public_url=optional_text(public_url),
         status=optional_text(status_text),
     )
@@ -539,7 +539,7 @@ def tunnel_edit_page(tunnel_id: int, request: Request, db: Session = Depends(get
             "device": tunnel.device,
             "tunnel": tunnel,
             "request": request,
-            "page_title": f"编辑隧道 #{tunnel_id}",
+            "page_title": f"Edit Tunnel #{tunnel_id}",
         },
     )
 
@@ -562,9 +562,9 @@ def tunnel_edit_submit(
 
     tunnel.type = clean_text(type)
     tunnel.name = clean_text(name)
-    tunnel.local_port = optional_int("本地端口", local_port)
+    tunnel.local_port = optional_int("local port", local_port)
     tunnel.remote_host = optional_text(remote_host)
-    tunnel.remote_port = optional_int("远程端口", remote_port)
+    tunnel.remote_port = optional_int("remote port", remote_port)
     tunnel.public_url = optional_text(public_url)
     tunnel.status = optional_text(status_text)
     db.commit()

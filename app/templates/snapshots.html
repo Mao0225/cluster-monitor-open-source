@@ -3,8 +3,8 @@
 {% block content %}
 <section class="page-head">
   <div>
-    <h1>快照记录</h1>
-    <p>显示设备定时上传的照片和识别信息。</p>
+    <h1>Snapshots</h1>
+    <p>Review images and metadata uploaded by edge nodes.</p>
   </div>
 </section>
 
@@ -17,20 +17,20 @@
     <div class="snapshot-placeholder">No Image</div>
     {% endif %}
     <div class="snapshot-meta">
-      <strong>{{ snapshot.device.name if snapshot.device else ("设备#" ~ snapshot.device_id) }}</strong>
-      <span>{{ snapshot.camera.name if snapshot.camera else "未关联摄像头" }}</span>
+      <strong>{{ snapshot.device.name if snapshot.device else ("Node #" ~ snapshot.device_id) }}</strong>
+      <span>{{ snapshot.camera.name if snapshot.camera else "Unlinked task" }}</span>
       <span>{{ snapshot.captured_at }}</span>
-      <span>{{ snapshot.detect_info or "无识别信息" }}</span>
-      <span>温度：{{ snapshot.temperature if snapshot.temperature is not none else "-" }}</span>
-      <span>湿度：{{ snapshot.humidity if snapshot.humidity is not none else "-" }}</span>
-      <form method="post" action="/snapshots/{{ snapshot.id }}/delete" onsubmit="return confirm('确认删除这个快照吗？')">
-        <button type="submit" class="danger-link">删除</button>
+      <span>{{ snapshot.detect_info or "No detection info" }}</span>
+      <span>Temperature: {{ snapshot.temperature if snapshot.temperature is not none else "-" }}</span>
+      <span>Humidity: {{ snapshot.humidity if snapshot.humidity is not none else "-" }}</span>
+      <form method="post" action="/snapshots/{{ snapshot.id }}/delete" onsubmit="return confirm('Delete this snapshot?')">
+        <button type="submit" class="danger-link">Delete</button>
       </form>
     </div>
   </article>
   {% else %}
   <article class="card">
-    <p>暂时还没有快照记录。</p>
+    <p>No snapshots yet.</p>
   </article>
   {% endfor %}
 </div>

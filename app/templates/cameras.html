@@ -3,10 +3,10 @@
 {% block content %}
 <section class="page-head">
   <div>
-    <h1>Cameras</h1>
-    <p>Each Raspberry Pi can manage multiple cameras with RTSP, HLS, and forwarding links.</p>
+    <h1>Edge Tasks</h1>
+    <p>Each edge node can manage multiple validation tasks with RTSP, HLS, and forwarding links.</p>
   </div>
-  <a class="button-link" href="/cameras/new">Add Camera</a>
+  <a class="button-link" href="/cameras/new">Add Task</a>
 </section>
 
 <div class="card table-card">
@@ -15,7 +15,7 @@
       <tr>
         <th>ID</th>
         <th>Name</th>
-        <th>Device</th>
+        <th>Node</th>
         <th>UUID</th>
         <th>RTSP</th>
         <th>HLS</th>
@@ -48,7 +48,7 @@
             <span>{{ camera.last_frame_at or "-" }}</span>
             <a class="text-link" href="/cameras/{{ camera.id }}/play">Play</a>
             <a class="text-link" href="/cameras/{{ camera.id }}/edit">Edit</a>
-            <form method="post" action="/cameras/{{ camera.id }}/delete" onsubmit="return confirm('Delete this camera?')">
+            <form method="post" action="/cameras/{{ camera.id }}/delete" onsubmit="return confirm('Delete this task?')">
               <button type="submit" class="danger-link">Delete</button>
             </form>
           </div>
@@ -56,7 +56,7 @@
       </tr>
       {% else %}
       <tr>
-        <td colspan="7" class="empty-cell">No cameras yet.</td>
+        <td colspan="7" class="empty-cell">No edge tasks yet.</td>
       </tr>
       {% endfor %}
     </tbody>

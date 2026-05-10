@@ -5,40 +5,40 @@
 <section class="page-head">
   <div>
     <h1>{{ device.name }}</h1>
-    <p>设备编号：<span class="mono-text">{{ device.serial_no }}</span></p>
+    <p>Serial: <span class="mono-text">{{ device.serial_no }}</span></p>
   </div>
   <div class="inline-actions">
-    <a class="button-link" href="/devices/{{ device.id }}/edit">编辑设备</a>
-    <a class="button-link" href="/cameras/new?device_id={{ device.id }}">新增摄像头</a>
-    <a class="button-link" href="/devices/{{ device.id }}/tunnels/new">新增隧道</a>
-    <a class="button-link" href="/devices">返回列表</a>
+    <a class="button-link" href="/devices/{{ device.id }}/edit">Edit Node</a>
+    <a class="button-link" href="/cameras/new?device_id={{ device.id }}">Add Task</a>
+    <a class="button-link" href="/devices/{{ device.id }}/tunnels/new">Add Tunnel</a>
+    <a class="button-link" href="/devices">Back to List</a>
   </div>
 </section>
 
 <section class="grid two-cols">
   <article class="card">
-    <h2>基本信息</h2>
+    <h2>Basic Information</h2>
     <dl class="detail-list">
-      <div><dt>位置</dt><dd>{{ device.location or "-" }}</dd></div>
-      <div><dt>账号</dt><dd>{{ device.username or "-" }}</dd></div>
-      <div><dt>密码</dt><dd>{{ "******" if device.password_enc else "-" }}</dd></div>
-      <div><dt>备注</dt><dd>{{ device.remark or "-" }}</dd></div>
-      <div><dt>启用状态</dt><dd>{{ "启用" if device.is_enabled else "停用" }}</dd></div>
+      <div><dt>Location</dt><dd>{{ device.location or "-" }}</dd></div>
+      <div><dt>Username</dt><dd>{{ device.username or "-" }}</dd></div>
+      <div><dt>Password</dt><dd>{{ "******" if device.password_enc else "-" }}</dd></div>
+      <div><dt>Notes</dt><dd>{{ device.remark or "-" }}</dd></div>
+      <div><dt>Enabled</dt><dd>{{ "Enabled" if device.is_enabled else "Disabled" }}</dd></div>
     </dl>
   </article>
 
   <article class="card">
-    <h2>设备状态</h2>
+    <h2>Runtime Status</h2>
     <dl class="detail-list">
-      <div><dt>在线状态</dt><dd>{{ "在线" if device.status and device.status.is_online else "离线" }}</dd></div>
-      <div><dt>最近心跳</dt><dd>{{ device.status.last_heartbeat_at if device.status and device.status.last_heartbeat_at else "-" }}</dd></div>
-      <div><dt>局域网 IP</dt><dd>{{ device.status.lan_ip if device.status and device.status.lan_ip else "-" }}</dd></div>
-      <div><dt>公网 IP</dt><dd>{{ device.status.wan_ip if device.status and device.status.wan_ip else "-" }}</dd></div>
-      <div><dt>CPU 温度</dt><dd>{{ device.status.cpu_temp if device.status and device.status.cpu_temp is not none else "-" }}</dd></div>
-      <div><dt>CPU 使用率</dt><dd>{{ device.status.cpu_usage if device.status and device.status.cpu_usage is not none else "-" }}</dd></div>
-      <div><dt>运行时长</dt><dd>{{ device.status.uptime_seconds if device.status and device.status.uptime_seconds is not none else "-" }}</dd></div>
+      <div><dt>Status</dt><dd>{{ "Online" if device.status and device.status.is_online else "Offline" }}</dd></div>
+      <div><dt>Last Heartbeat</dt><dd>{{ device.status.last_heartbeat_at if device.status and device.status.last_heartbeat_at else "-" }}</dd></div>
+      <div><dt>LAN IP</dt><dd>{{ device.status.lan_ip if device.status and device.status.lan_ip else "-" }}</dd></div>
+      <div><dt>Public IP</dt><dd>{{ device.status.wan_ip if device.status and device.status.wan_ip else "-" }}</dd></div>
+      <div><dt>CPU Temp</dt><dd>{{ device.status.cpu_temp if device.status and device.status.cpu_temp is not none else "-" }}</dd></div>
+      <div><dt>CPU Usage</dt><dd>{{ device.status.cpu_usage if device.status and device.status.cpu_usage is not none else "-" }}</dd></div>
+      <div><dt>Uptime</dt><dd>{{ device.status.uptime_seconds if device.status and device.status.uptime_seconds is not none else "-" }}</dd></div>
       <div>
-        <dt>存储空间</dt>
+        <dt>Storage</dt>
         <dd>
           {% if device.status and device.status.disk_used is not none and device.status.disk_total is not none %}
           {{ device.status.disk_used }} / {{ device.status.disk_total }}
@@ -54,15 +54,15 @@
 <section class="grid two-cols">
   <article class="card">
     <div class="section-head">
-      <h2>隧道链接</h2>
+      <h2>Tunnels</h2>
     </div>
     <table>
       <thead>
         <tr>
-          <th>类型</th>
-          <th>名称</th>
-          <th>公网入口</th>
-          <th>操作</th>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Public Entry</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -80,15 +80,15 @@
           <td>
             <div class="inline-actions">
               <span>{{ tunnel.status or "-" }}</span>
-              <a class="text-link" href="/tunnels/{{ tunnel.id }}/edit">编辑</a>
-              <form method="post" action="/tunnels/{{ tunnel.id }}/delete" onsubmit="return confirm('确认删除这个隧道吗？')">
-                <button type="submit" class="danger-link">删除</button>
+              <a class="text-link" href="/tunnels/{{ tunnel.id }}/edit">Edit</a>
+              <form method="post" action="/tunnels/{{ tunnel.id }}/delete" onsubmit="return confirm('Delete this tunnel?')">
+                <button type="submit" class="danger-link">Delete</button>
               </form>
             </div>
           </td>
         </tr>
         {% else %}
-        <tr><td colspan="4" class="empty-cell">暂时还没有隧道信息。</td></tr>
+        <tr><td colspan="4" class="empty-cell">No tunnels yet.</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -96,15 +96,15 @@
 
   <article class="card">
     <div class="section-head">
-      <h2>关联摄像头</h2>
+      <h2>Assigned Tasks</h2>
     </div>
     <table>
       <thead>
         <tr>
-          <th>名称</th>
+          <th>Name</th>
           <th>UUID</th>
-          <th>视频流</th>
-          <th>操作</th>
+          <th>Stream</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -124,16 +124,16 @@
           <td>
             <div class="inline-actions">
               <span>{{ camera.last_frame_at or "-" }}</span>
-              <a class="text-link" href="/cameras/{{ camera.id }}/play">播放</a>
-              <a class="text-link" href="/cameras/{{ camera.id }}/edit">编辑</a>
-              <form method="post" action="/cameras/{{ camera.id }}/delete" onsubmit="return confirm('确认删除这个摄像头吗？')">
-                <button type="submit" class="danger-link">删除</button>
+              <a class="text-link" href="/cameras/{{ camera.id }}/play">Play</a>
+              <a class="text-link" href="/cameras/{{ camera.id }}/edit">Edit</a>
+              <form method="post" action="/cameras/{{ camera.id }}/delete" onsubmit="return confirm('Delete this task?')">
+                <button type="submit" class="danger-link">Delete</button>
               </form>
             </div>
           </td>
         </tr>
         {% else %}
-        <tr><td colspan="4" class="empty-cell">暂时还没有关联摄像头。</td></tr>
+        <tr><td colspan="4" class="empty-cell">No assigned tasks yet.</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -141,7 +141,7 @@
 </section>
 
 <article class="card">
-  <h2>最近快照</h2>
+  <h2>Recent Snapshots</h2>
   <div class="snapshot-grid">
     {% for snapshot in snapshots %}
     <div class="snapshot-card">
@@ -152,21 +152,21 @@
       {% endif %}
       <div class="snapshot-meta">
         <div>{{ snapshot.captured_at }}</div>
-        <div>{{ snapshot.detect_info or "无识别信息" }}</div>
-        <form method="post" action="/snapshots/{{ snapshot.id }}/delete" onsubmit="return confirm('确认删除这个快照吗？')">
-          <button type="submit" class="danger-link">删除快照</button>
+        <div>{{ snapshot.detect_info or "No detection info" }}</div>
+        <form method="post" action="/snapshots/{{ snapshot.id }}/delete" onsubmit="return confirm('Delete this snapshot?')">
+          <button type="submit" class="danger-link">Delete Snapshot</button>
         </form>
       </div>
     </div>
     {% else %}
-    <p class="muted-text">暂时还没有快照记录。</p>
+    <p class="muted-text">No snapshots yet.</p>
     {% endfor %}
   </div>
 </article>
 {% else %}
 <section class="card">
-  <h1>设备不存在</h1>
-  <p>当前设备 ID 没有对应数据。</p>
+  <h1>Node Not Found</h1>
+  <p>No data exists for the requested node ID.</p>
 </section>
 {% endif %}
 {% endblock %}

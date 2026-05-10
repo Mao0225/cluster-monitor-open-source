@@ -3,45 +3,45 @@
 {% block content %}
 <section class="page-head">
   <div>
-    <h1>{% if tunnel %}编辑隧道{% else %}新增隧道{% endif %}</h1>
-    <p>所属设备：{{ device.name }} / <span class="mono-text">{{ device.serial_no }}</span></p>
+    <h1>{% if tunnel %}Edit Tunnel{% else %}Add Tunnel{% endif %}</h1>
+    <p>Node: {{ device.name }} / <span class="mono-text">{{ device.serial_no }}</span></p>
   </div>
-  <a class="button-link" href="/devices/{{ device.id }}">返回</a>
+  <a class="button-link" href="/devices/{{ device.id }}">Back</a>
 </section>
 
 <form method="post" action="{% if tunnel %}/tunnels/{{ tunnel.id }}/edit{% else %}/devices/{{ device.id }}/tunnels/new{% endif %}" class="card form-card">
   <div class="form-grid">
     <label>
-      <span>类型</span>
+      <span>Type</span>
       <input type="text" name="type" value="{{ tunnel.type if tunnel else '' }}" required />
     </label>
     <label>
-      <span>名称</span>
+      <span>Name</span>
       <input type="text" name="name" value="{{ tunnel.name if tunnel else '' }}" required />
     </label>
     <label>
-      <span>本地端口</span>
+      <span>Local Port</span>
       <input type="number" name="local_port" value="{{ tunnel.local_port if tunnel and tunnel.local_port is not none else '' }}" />
     </label>
     <label>
-      <span>远程主机</span>
+      <span>Remote Host</span>
       <input type="text" name="remote_host" value="{{ tunnel.remote_host if tunnel else '' }}" />
     </label>
     <label>
-      <span>远程端口</span>
+      <span>Remote Port</span>
       <input type="number" name="remote_port" value="{{ tunnel.remote_port if tunnel and tunnel.remote_port is not none else '' }}" />
     </label>
     <label>
-      <span>状态</span>
+      <span>Status</span>
       <input type="text" name="status_text" value="{{ tunnel.status if tunnel else '' }}" />
     </label>
     <label class="full-span">
-      <span>公网入口地址</span>
+      <span>Public Entry URL</span>
       <input type="text" name="public_url" value="{{ tunnel.public_url if tunnel else '' }}" />
     </label>
   </div>
   <div class="actions">
-    <button type="submit" class="primary-btn">保存</button>
+    <button type="submit" class="primary-btn">Save</button>
   </div>
 </form>
 {% endblock %}
