@@ -3,45 +3,45 @@
 {% block content %}
 <section class="page-head">
   <div>
-    <h1>{% if device %}编辑设备{% else %}新增设备{% endif %}</h1>
-    <p>维护树莓派的命名、账号密码、位置和备注信息。</p>
+    <h1>{% if device %}Edit Edge Node{% else %}Add Edge Node{% endif %}</h1>
+    <p>Maintain node identity, credentials, location, and notes.</p>
   </div>
-  <a class="button-link" href="{% if device %}/devices/{{ device.id }}{% else %}/devices{% endif %}">返回</a>
+  <a class="button-link" href="{% if device %}/devices/{{ device.id }}{% else %}/devices{% endif %}">Back</a>
 </section>
 
 <form method="post" action="{% if device %}/devices/{{ device.id }}/edit{% else %}/devices/new{% endif %}" class="card form-card">
   <div class="form-grid">
     <label>
-      <span>设备名称</span>
+      <span>Node Name</span>
       <input type="text" name="name" value="{{ device.name if device else '' }}" required />
     </label>
     <label>
-      <span>设备编号</span>
+      <span>Serial Number</span>
       <input type="text" name="serial_no" value="{{ device.serial_no if device else '' }}" required />
     </label>
     <label>
-      <span>登录账号</span>
+      <span>Login Username</span>
       <input type="text" name="username" value="{{ device.username if device else '' }}" />
     </label>
     <label>
-      <span>登录密码</span>
+      <span>Login Password</span>
       <input type="text" name="password_enc" value="{{ device.password_enc if device else '' }}" />
     </label>
     <label class="full-span">
-      <span>安装位置</span>
+      <span>Location</span>
       <input type="text" name="location" value="{{ device.location if device else '' }}" />
     </label>
     <label class="full-span">
-      <span>备注</span>
+      <span>Notes</span>
       <textarea name="remark" rows="4">{{ device.remark if device else '' }}</textarea>
     </label>
     <label class="checkbox-row full-span">
       <input type="checkbox" name="is_enabled" {% if not device or device.is_enabled %}checked{% endif %} />
-      <span>启用设备</span>
+      <span>Enable Node</span>
     </label>
   </div>
   <div class="actions">
-    <button type="submit" class="primary-btn">保存</button>
+    <button type="submit" class="primary-btn">Save</button>
   </div>
 </form>
 {% endblock %}

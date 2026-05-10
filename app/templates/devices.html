@@ -3,14 +3,14 @@
 {% block content %}
 <section class="page-head">
   <div>
-    <h1>设备列表</h1>
+    <h1>Edge Nodes</h1>
   </div>
-  <a class="button-link" href="/devices/new">新增设备</a>
+  <a class="button-link" href="/devices/new">Add Node</a>
 </section>
 
-<div class="view-tabs" role="tablist" aria-label="设备显示方式">
-  <button class="view-tab active" type="button" data-view-target="list">列表视图</button>
-  <button class="view-tab" type="button" data-view-target="cluster">集群视图</button>
+<div class="view-tabs" role="tablist" aria-label="Device view mode">
+  <button class="view-tab active" type="button" data-view-target="list">List View</button>
+  <button class="view-tab" type="button" data-view-target="cluster">Cluster View</button>
 </div>
 
 <section class="view-panel" data-view-panel="cluster" hidden>
@@ -20,10 +20,10 @@
     <article class="card cluster-card">
       <div class="cluster-head">
         <div>
-          <h2>公网 IP：{{ group.wan_ip or "-" }}</h2>
-          <p>站点：{{ group.site_id or "-" }}</p>
+          <h2>Public IP: {{ group.wan_ip or "-" }}</h2>
+          <p>Site: {{ group.site_id or "-" }}</p>
         </div>
-        <span class="leader-badge">Leader：设备 #{{ group.leader_device_id or "-" }}</span>
+        <span class="leader-badge">Leader: Node #{{ group.leader_device_id or "-" }}</span>
       </div>
 
       <div class="cluster-nodes">
@@ -43,14 +43,14 @@
           <div class="subtle-text">
             <span class="mono-text">{{ status.lan_ip or "-" }}</span>
             {% if status.cluster_score is not none %}
-            <span>评分 {{ "%.1f"|format(status.cluster_score) }}</span>
+            <span>Score {{ "%.1f"|format(status.cluster_score) }}</span>
             {% endif %}
           </div>
           <div class="camera-tags">
             {% for camera in item.assigned_cameras %}
             <span class="camera-tag">{{ camera.name }}</span>
             {% else %}
-            <span class="camera-tag empty">暂无负责摄像头</span>
+            <span class="camera-tag empty">No assigned tasks</span>
             {% endfor %}
           </div>
         </div>
@@ -61,7 +61,7 @@
   </div>
   {% else %}
   <article class="card">
-    <p class="muted-text">暂时没有集群数据。请确认树莓派端已开启 cluster.enabled，并完成至少一次心跳上报。</p>
+    <p class="muted-text">No cluster data yet. Enable <span class="mono-text">cluster.enabled</span> on edge nodes and wait for at least one heartbeat.</p>
   </article>
   {% endif %}
 </section>
@@ -72,21 +72,21 @@
       <thead>
         <tr>
           <th>ID</th>
-          <th>设备名称</th>
-          <th>设备编号</th>
-          <th>位置</th>
-          <th>在线状态</th>
-          <th>局域网 IP</th>
-          <th>公网 IP</th>
-          <th>集群角色</th>
-          <th>负责摄像头</th>
-          <th>最近心跳</th>
-          <th>CPU 温度</th>
-          <th>CPU 使用率</th>
-          <th>内存使用率</th>
-          <th>存储空间</th>
-          <th>隧道数</th>
-          <th>操作</th>
+          <th>Name</th>
+          <th>Serial</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>LAN IP</th>
+          <th>Public IP</th>
+          <th>Cluster Role</th>
+          <th>Assigned Tasks</th>
+          <th>Last Heartbeat</th>
+          <th>CPU Temp</th>
+          <th>CPU Usage</th>
+          <th>Memory</th>
+          <th>Storage</th>
+          <th>Tunnels</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -99,9 +99,9 @@
           <td>{{ device.location or "-" }}</td>
           <td>
             {% if status and status.is_online %}
-            <span class="status online">在线</span>
+            <span class="status online">Online</span>
             {% else %}
-            <span class="status offline">离线</span>
+            <span class="status offline">Offline</span>
             {% endif %}
           </td>
           <td class="ip-cell"><span class="mono-text">{{ status.lan_ip if status and status.lan_ip else "-" }}</span></td>
@@ -110,7 +110,7 @@
             {% if status and status.cluster_enabled %}
             <div>{{ status.cluster_role or "-" }}</div>
             {% if status.cluster_score is not none %}
-            <div class="subtle-text">评分 {{ "%.1f"|format(status.cluster_score) }}</div>
+            <div class="subtle-text">Score {{ "%.1f"|format(status.cluster_score) }}</div>
             {% endif %}
             {% else %}
             -
@@ -118,7 +118,7 @@
           </td>
           <td class="assignment-cell">
             {% if device.cluster_assigned_camera_labels %}
-            {{ device.cluster_assigned_camera_labels|join("、") }}
+            {{ device.cluster_assigned_camera_labels|join(", ") }}
             {% else %}
             -
             {% endif %}
@@ -132,7 +132,7 @@
           </td>
           <td class="metric-cell">
             {% if status and status.cpu_temp is not none %}
-            {{ "%.1f"|format(status.cpu_temp) }} °C
+            {{ "%.1f"|format(status.cpu_temp) }} C
             {% else %}
             -
             {% endif %}
@@ -146,7 +146,7 @@
           </td>
           <td class="metric-cell">
             {% if status and status.memory_used is not none and status.memory_total is not none %}
-            <div>{{ "%.0f"|format(status.memory_used * 100 / status.memory_total) }}% 已用</div>
+            <div>{{ "%.0f"|format(status.memory_used * 100 / status.memory_total) }}% used</div>
             <div class="subtle-text">{{ "%.1f"|format(status.memory_used / 1024) }} / {{ "%.1f"|format(status.memory_total / 1024) }} GB</div>
             {% else %}
             -
@@ -156,7 +156,7 @@
             {% if status and status.disk_used is not none and status.disk_total is not none %}
             <div>{{ "%.1f"|format(status.disk_used / 1024) }} / {{ "%.1f"|format(status.disk_total / 1024) }} GB</div>
             {% if status.disk_total > 0 %}
-            <div class="subtle-text">{{ "%.0f"|format(status.disk_used * 100 / status.disk_total) }}% 已用</div>
+            <div class="subtle-text">{{ "%.0f"|format(status.disk_used * 100 / status.disk_total) }}% used</div>
             {% endif %}
             {% else %}
             -
@@ -165,17 +165,17 @@
           <td>{{ device.tunnels|length }}</td>
           <td>
             <div class="inline-actions device-actions">
-              <a class="text-link" href="/devices/{{ device.id }}">详情</a>
-              <a class="text-link" href="/devices/{{ device.id }}/edit">编辑</a>
-              <form method="post" action="/devices/{{ device.id }}/delete" onsubmit="return confirm('确认删除这台设备吗？')">
-                <button type="submit" class="danger-link">删除</button>
+              <a class="text-link" href="/devices/{{ device.id }}">Details</a>
+              <a class="text-link" href="/devices/{{ device.id }}/edit">Edit</a>
+              <form method="post" action="/devices/{{ device.id }}/delete" onsubmit="return confirm('Delete this edge node?')">
+                <button type="submit" class="danger-link">Delete</button>
               </form>
             </div>
           </td>
         </tr>
         {% else %}
         <tr>
-          <td colspan="16" class="empty-cell">还没有设备数据，可以先新增一台树莓派。</td>
+          <td colspan="16" class="empty-cell">No edge nodes yet. Add a node to begin.</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -194,13 +194,13 @@
     viewPanels.forEach((panel) => {
       panel.hidden = panel.dataset.viewPanel !== target;
     });
-    localStorage.setItem("raspi-device-view", target);
+    localStorage.setItem("cluster-monitor-device-view", target);
   }
 
   viewTabs.forEach((tab) => {
     tab.addEventListener("click", () => setDeviceView(tab.dataset.viewTarget));
   });
 
-  setDeviceView(localStorage.getItem("raspi-device-view") || "list");
+  setDeviceView(localStorage.getItem("cluster-monitor-device-view") || "list");
 </script>
 {% endblock %}
